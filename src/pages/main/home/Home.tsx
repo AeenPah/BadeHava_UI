@@ -88,6 +88,8 @@ function Home() {
     hubConnection?.on("ChatRequest", (res: THubResponse<TChatUser>) => {
       // TODO: show the sender username and avatar
       alert(res.message);
+
+      window.dispatchEvent(new Event("refetchEvents"));
     });
     hubConnection?.on("RequestSent", (res: THubResponse) => {
       alert(res.message);
@@ -171,7 +173,7 @@ function Home() {
       <AvatarDialog />
 
       {/* Friend List */}
-      <FriendsList />
+      {!searchParams.get("room") && <FriendsList />}
 
       {/* Chat Sections */}
       {hubConnection && chatUser && searchParams.get("room") && (
